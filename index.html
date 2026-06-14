@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FPV COMBAT — Dominate the Battlespace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ============ LOADING SCREEN ============ -->
+    <div id="loader" class="loader">
+      <div class="loader__inner">
+        <div class="loader__title">FPV&nbsp;COMBAT</div>
+        <div class="loader__log" id="loader-log">INITIALIZING TACTICAL SYSTEMS</div>
+        <div class="loader__bar"><div class="loader__fill" id="loader-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- ============ 3D STAGE (fixed, behind everything) ============ -->
+    <canvas id="stage"></canvas>
+
+    <!-- ============ TACTICAL HUD OVERLAY ============ -->
+    <div id="hud" class="hud" aria-hidden="true">
+      <!-- corner brackets -->
+      <div class="hud__corner hud__corner--tl"></div>
+      <div class="hud__corner hud__corner--tr"></div>
+      <div class="hud__corner hud__corner--bl"></div>
+      <div class="hud__corner hud__corner--br"></div>
+
+      <!-- top telemetry bar -->
+      <div class="hud__bar hud__bar--top">
+        <span>SYS&nbsp;<b class="ok">ONLINE</b></span>
+        <span>GPS&nbsp;<b id="hud-gps">34.9054N 117.8839W</b></span>
+        <span>ALT&nbsp;<b id="hud-alt">0.0M</b></span>
+        <span>SPD&nbsp;<b id="hud-spd">0.0M/S</b></span>
+        <span>SIG&nbsp;<b class="ok">▮▮▮▮▯</b></span>
+      </div>
+
+      <!-- bottom telemetry bar -->
+      <div class="hud__bar hud__bar--bottom">
+        <span>BAT&nbsp;<b class="ok">98%</b></span>
+        <span>T+&nbsp;<b id="hud-timer">00:00:00</b></span>
+        <span>PAYLOAD&nbsp;<b class="ok">ARMED</b></span>
+        <span>WIND&nbsp;<b id="hud-wind">2.1M/S</b></span>
+        <span>FPS&nbsp;<b id="hud-fps">60</b></span>
+      </div>
+
+      <!-- center reticle (activates section 3, locks section 6) -->
+      <div class="reticle" id="reticle">
+        <div class="reticle__ring"></div>
+        <div class="reticle__cross"></div>
+        <div class="reticle__label" id="reticle-label">TRACKING</div>
+      </div>
+    </div>
+
+    <!-- ============ SCROLL CONTENT ============ -->
+    <main>
+      <!-- 1 · HERO -->
+      <section class="panel" id="s1">
+        <div class="panel__content panel__content--center">
+          <p class="eyebrow">CLASSIFIED // TACTICAL UAS PROGRAM</p>
+          <h1 class="display">FPV&nbsp;COMBAT</h1>
+          <p class="lede">DOMINATE THE BATTLESPACE</p>
+          <p class="body">
+            Experience the next generation of tactical FPV warfare through
+            unmatched speed, survivability, and precision.
+          </p>
+          <a class="btn" href="#s7">ENTER THE MISSION</a>
+          <div class="scroll-cue">SCROLL TO DEPLOY ▼</div>
+        </div>
+      </section>
+
+      <!-- 2 · DRONE REVEAL + CALLOUTS -->
+      <section class="panel" id="s2">
+        <div class="panel__content">
+          <p class="eyebrow">AIRFRAME INSPECTION</p>
+          <h2 class="display display--md">CARBON&nbsp;MONOCOQUE</h2>
+          <div class="callout callout--s2" style="--cx: 8%; --cy: 30%">
+            <b>X-FRAME CHASSIS</b><span>UNIDIRECTIONAL CARBON · 3K WEAVE</span>
+          </div>
+          <div class="callout callout--s2" style="--cx: 70%; --cy: 38%">
+            <b>LANDING STRUTS</b><span>HARD-LANDING RATED · FIELD SWAP</span>
+          </div>
+          <div class="callout callout--s2" style="--cx: 14%; --cy: 66%">
+            <b>LED ID ARRAY</b><span>TACTICAL GREEN · IFF CODED</span>
+          </div>
+          <div class="callout callout--s2" style="--cx: 66%; --cy: 72%">
+            <b>BRUSHLESS MOTORS</b><span>2807 · 1300KV · SEALED</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · TECHNOLOGY -->
+      <section class="panel" id="s3">
+        <div class="panel__content">
+          <p class="eyebrow">SYSTEMS</p>
+          <h2 class="display display--md">MISSION&nbsp;READY</h2>
+          <ul class="speclist">
+            <li>ADVANCED FLIGHT CONTROLS</li>
+            <li>LOW-LATENCY FPV SYSTEMS</li>
+            <li>PRECISION NAVIGATION</li>
+            <li>REAL-TIME TARGETING INTELLIGENCE</li>
+          </ul>
+          <p class="body">Designed for modern operational demands.</p>
+        </div>
+      </section>
+
+      <!-- 4 · DURABILITY / EXPLODED VIEW -->
+      <section class="panel" id="s4">
+        <div class="panel__content">
+          <p class="eyebrow">DURABILITY ANALYSIS</p>
+          <h2 class="display display--md">BUILT&nbsp;TO&nbsp;SURVIVE</h2>
+          <p class="body">
+            Engineered with reinforced carbon fiber architecture and
+            mission-critical redundancy. Every component is optimized for
+            extreme operational environments.
+          </p>
+          <div class="callout callout--s4" style="--cx: 72%; --cy: 22%">
+            <b>TOP ARMOR</b><span>BALLISTIC POLYMER SHELL</span>
+          </div>
+          <div class="callout callout--s4" style="--cx: 8%; --cy: 40%">
+            <b>FLIGHT CONTROLLER</b><span>TRIPLE-REDUNDANT IMU</span>
+          </div>
+          <div class="callout callout--s4" style="--cx: 70%; --cy: 58%">
+            <b>BATTERY</b><span>QUICK-EJECT 6S PACK</span>
+          </div>
+          <div class="callout callout--s4" style="--cx: 10%; --cy: 74%">
+            <b>ESC STACK</b><span>60A · CONFORMAL COATED</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · REASSEMBLY / ATTACK STANCE -->
+      <section class="panel" id="s5">
+        <div class="panel__content panel__content--center">
+          <p class="eyebrow">SYSTEMS CHECK COMPLETE</p>
+          <h2 class="display display--md">WEAPONS&nbsp;HOT</h2>
+          <p class="body">Reassembly confirmed. All systems nominal.</p>
+        </div>
+      </section>
+
+      <!-- 6 · BATTLEFIELD -->
+      <section class="panel" id="s6">
+        <div class="panel__content">
+          <p class="eyebrow">LIVE EXERCISE</p>
+          <h2 class="display display--md">TACTICAL&nbsp;ADVANTAGE</h2>
+          <ul class="speclist speclist--inline">
+            <li>SPEED</li>
+            <li>AGILITY</li>
+            <li>SITUATIONAL AWARENESS</li>
+          </ul>
+          <p class="body">The future of FPV combat starts here.</p>
+        </div>
+      </section>
+
+      <!-- 7 · FINAL CTA -->
+      <section class="panel" id="s7">
+        <div class="panel__content panel__content--center">
+          <p class="eyebrow">SIMULATOR ACCESS GRANTED</p>
+          <h2 class="display">ENTER&nbsp;THE&nbsp;SIMULATOR</h2>
+          <p class="lede">TRAIN. ADAPT. DOMINATE.</p>
+          <a class="btn btn--primary cta" href="#" id="launch-mission">LAUNCH MISSION →</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ MISSION MODE UI ============ -->
+    <div id="sim-ui" class="sim hidden" >
+      <div class="sim__crosshair"></div>
+      <div class="sim__top">
+        <span>MODE <b id="sim-mode">MANUAL</b></span>
+        <span>HOSTILES <b id="sim-targets">6</b></span>
+        <span>INTEGRITY <b id="sim-integrity">100%</b></span>
+        <span>SCORE <b id="sim-score">0</b></span>
+        <span>IFF <b id="sim-iff">—</b></span>
+        <span class="sim__hint">ESC — ABORT</span>
+      </div>
+      <div class="sim__alert" id="sim-alert"></div>
+      <div class="sim__brief" id="sim-brief">
+        <b>MISSION BRIEF — ENGAGE ALL HOSTILES · DO NOT FIRE ON FRIENDLIES (GREEN BEACONS)</b>
+        <span>W A S D — MANEUVER &nbsp;·&nbsp; ← → / MOUSE — YAW &nbsp;·&nbsp; R / F — CLIMB / DESCEND &nbsp;·&nbsp; SPACE / CLICK — FIRE &nbsp;·&nbsp; T — AI AUTOPILOT</span>
+      </div>
+      <div class="sim__damage" id="sim-damage"></div>
+      <div class="sim__end hidden" id="sim-end">
+        <b id="sim-end-title">MISSION COMPLETE</b>
+        <p id="sim-end-stats"></p>
+        <button id="sim-retry" class="btn">REDEPLOY</button>
+        <button id="sim-exit" class="btn">RETURN TO BASE</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
